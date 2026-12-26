@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bentang Alam bersama Si Topo Tani</title>
+    <meta name="theme-color" content="#2f6460" />
+    <link rel="manifest" href="aplikasi.webmanifest" />
+    <link rel="icon" href="gambar/ikon-192.png" />
+    <link rel="stylesheet" href="css/dasar.css" />
+    <link rel="stylesheet" href="css/halaman.css" />
+    <link rel="stylesheet" href="css/nonton.css" />
+  </head>
+  <body>
+    <main id="panggung">
+      <section id="depan" class="halaman" data-latar="depan">
+        <h1 class="tersembunyi">Bentang Alam</h1>
+        <div id="judul" aria-hidden="true"></div>
+        <nav class="bawah tengah">
+          <button class="utama besar-sekali" id="tombol-mulai">Mulai</button>
+        </nav>
+      </section>
+
+      <section id="peta" class="halaman">
+        <div class="latar" id="peta-latar" data-latar="peta"></div>
+        <div id="peta-topik"></div>
+        <h1 class="kartu judul-peta">Mau ke mana hari ini?</h1>
+        <p class="kartu bintangmu">Bintangmu <span class="merah" id="jumlah-bintang">0</span> dari 13</p>
+        <p class="kartu simpanan" id="simpanan" hidden></p>
+        <nav class="meja kiri">
+          <a class="biasa" href="#guru">Untuk guru</a>
+          <a class="biasa" href="#depan">&larr; Menu awal</a>
+        </nav>
+        <nav class="meja kanan">
+          <a class="utama" id="peta-lanjut" href="#pelajaran-pembuka"></a>
+          <a class="utama" href="#soal-1">Jawab soal</a>
+          <button class="biasa" data-layar-penuh>Layar penuh</button>
+        </nav>
+      </section>
+
+      <section id="petak" class="halaman">
+        <div class="latar" id="petak-latar"></div>
+        <svg id="petak-garis" class="garis" width="1920" height="1080" aria-hidden="true"></svg>
+        <div id="petak-label"></div>
+        <div class="kartu kartu-petak" id="petak-kartu"></div>
+        <nav class="bawah" id="petak-tombol"></nav>
+      </section>
+
+      <section id="nonton" class="halaman mat">
+        <div class="kartu isi-video">
+          <h2 id="nonton-judul"></h2>
+          <div id="nonton-bab"></div>
+        </div>
+        <input type="range" id="geser" min="0" max="1000" value="0" aria-label="Posisi video" />
+        <output id="waktu">0:00</output>
+        <div id="jalur"></div>
+        <nav class="bawah">
+          <a class="biasa" href="#peta">&larr; Peta</a>
+          <button class="biasa" data-layar-penuh>Layar penuh</button>
+          <span class="renggang"></span>
+          <button class="biasa" id="ulangi">Ulangi 10 detik</button>
+          <button class="utama" id="jeda">Putar</button>
+          <button class="biasa" id="topik-berikut">Topik berikutnya &rarr;</button>
+        </nav>
+        <div class="pigura" id="pigura">
+          <video preload="auto" playsinline></video>
+          <video preload="auto" playsinline></video>
+          <button class="besar" id="putar-besar" aria-label="Putar video"></button>
+          <p class="menunggu" id="menunggu" hidden>Menunggu internet...</p>
+          <div class="selesai" id="selesai" hidden></div>
+          <p class="selesai" id="gagal" hidden>Videonya tidak ditemukan. Pastikan folder <b>video</b> ada di sebelah berkas <b>index.html</b>.</p>
+          <span class="selotip atas"></span>
+        </div>
+      </section>
+
+      <section id="soal" class="halaman">
+        <div class="latar" id="soal-latar"></div>
+        <div class="kartu soal-kartu" id="soal-kartu" aria-live="polite"></div>
+        <div class="soal-pilihan" id="soal-pilihan"></div>
+        <nav class="bawah">
+          <a class="biasa" href="#peta">&larr; Peta</a>
+          <span class="renggang"></span>
+          <p class="biasa" id="soal-nomor"></p>
+        </nav>
+      </section>
+
+      <section id="guru" class="halaman mat">
+        <div class="buku" id="guru-buku"></div>
+        <nav class="bawah"><a class="utama" href="#peta">&larr; Kembali ke peta</a></nav>
+      </section>
+    </main>
+
+    <dialog id="kotak"><div id="kotak-isi"></div><button class="utama" id="kotak-tutup">Tutup</button></dialog>
+
+    <script src="js/daftar-simpan.js"></script>
+    <script src="js/data-topik.js"></script>
+    <script src="js/data-soal.js"></script>
+    <script src="js/data-judul.js"></script>
+    <script src="js/simpan.js"></script>
+    <script src="js/bunyi.js"></script>
+    <script src="js/panggung.js"></script>
+    <script src="js/judul.js"></script>
+    <script src="js/unduh.js"></script>
+    <script src="js/peta.js"></script>
+    <script src="js/petak.js"></script>
+    <script src="js/nonton.js"></script>
+    <script src="js/soal.js"></script>
+    <script src="js/guru.js"></script>
+    <script src="js/mulai.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Bentang Alam bersama Si Topo Tani",
+  "short_name": "Bentang Alam",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#2f6460",
+  "theme_color": "#2f6460",
+  "icons": [
+    { "src": "gambar/ikon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "gambar/ikon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
