@@ -27,7 +27,7 @@ self.SIMPAN = {
       "inti": true
     },
     "css/halaman.css": {
-      "sidik": "0affdcb123e6",
+      "sidik": "db2eb77cb20d",
       "inti": true
     },
     "css/nonton.css": {
@@ -59,47 +59,47 @@ self.SIMPAN = {
       "inti": false
     },
     "gambar/huruf/1-B.webp": {
-      "sidik": "4f17ae336882",
+      "sidik": "663cb152c7a8",
       "inti": false
     },
     "gambar/huruf/10-A.webp": {
-      "sidik": "f58b0ef099a6",
+      "sidik": "f75ad8229241",
       "inti": false
     },
     "gambar/huruf/11-M.webp": {
-      "sidik": "70d7a3078f90",
+      "sidik": "a5da916ce07b",
       "inti": false
     },
     "gambar/huruf/2-E.webp": {
-      "sidik": "9ef018356e26",
+      "sidik": "1bfe6a996dde",
       "inti": false
     },
     "gambar/huruf/3-N.webp": {
-      "sidik": "cd798eb58a6d",
+      "sidik": "7b62eedee50a",
       "inti": false
     },
     "gambar/huruf/4-T.webp": {
-      "sidik": "1363cee7614d",
+      "sidik": "d8364bcdae4a",
       "inti": false
     },
     "gambar/huruf/5-A.webp": {
-      "sidik": "e98e809c1e0d",
+      "sidik": "e040abd4acfa",
       "inti": false
     },
     "gambar/huruf/6-N.webp": {
-      "sidik": "bb93ef4d55ad",
+      "sidik": "e5c5e2a7e937",
       "inti": false
     },
     "gambar/huruf/7-G.webp": {
-      "sidik": "7e80194f6134",
+      "sidik": "74a64082ee3f",
       "inti": false
     },
     "gambar/huruf/8-A.webp": {
-      "sidik": "1c6f2a27d1f3",
+      "sidik": "f4962b301300",
       "inti": false
     },
     "gambar/huruf/9-L.webp": {
-      "sidik": "df6757e4c2f3",
+      "sidik": "e256f9b391ed",
       "inti": false
     },
     "gambar/ikon-192.png": {
@@ -199,7 +199,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/data-judul.js": {
-      "sidik": "daadfc3473c4",
+      "sidik": "62c20afc9b87",
       "inti": true
     },
     "js/data-soal.js": {
@@ -215,7 +215,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/judul.js": {
-      "sidik": "eb1160144fc6",
+      "sidik": "fa67bbc7c701",
       "inti": true
     },
     "js/mulai.js": {
@@ -251,7 +251,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/daftar-simpan.js": {
-      "sidik": "97ccb3c8d93f",
+      "sidik": "85acb78c3b8d",
       "inti": true
     }
   },
