@@ -162,6 +162,34 @@ self.SIMPAN = {
       "sidik": "962d5e0d7937",
       "inti": false
     },
+    "gambar/sampul/bukit.webp": {
+      "sidik": "96d2b29644d6",
+      "inti": false
+    },
+    "gambar/sampul/dataran-tinggi.webp": {
+      "sidik": "d9c20a658cfb",
+      "inti": false
+    },
+    "gambar/sampul/gunung.webp": {
+      "sidik": "5f6772e95a8d",
+      "inti": false
+    },
+    "gambar/sampul/lembah.webp": {
+      "sidik": "f686443c0d56",
+      "inti": false
+    },
+    "gambar/sampul/pekerjaan-1.webp": {
+      "sidik": "6a246e7cc277",
+      "inti": false
+    },
+    "gambar/sampul/pembuka.webp": {
+      "sidik": "3777b10bd488",
+      "inti": false
+    },
+    "gambar/sampul/web.jpg": {
+      "sidik": "2e3e5977258b",
+      "inti": false
+    },
     "gambar/selat.webp": {
       "sidik": "602b204c19aa",
       "inti": false
@@ -191,7 +219,7 @@ self.SIMPAN = {
       "inti": true
     },
     "index.html": {
-      "sidik": "b6f42a6216b9",
+      "sidik": "6ac167b34f58",
       "inti": true
     },
     "js/bunyi.js": {
@@ -207,7 +235,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/data-topik.js": {
-      "sidik": "d98fbfe148ff",
+      "sidik": "48e40fa81504",
       "inti": true
     },
     "js/guru.js": {
@@ -223,7 +251,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/nonton.js": {
-      "sidik": "123334468835",
+      "sidik": "c92f1b43ce11",
       "inti": true
     },
     "js/panggung.js": {
@@ -251,7 +279,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/daftar-simpan.js": {
-      "sidik": "cf9314acc6df",
+      "sidik": "b6b94108c576",
       "inti": true
     }
   },
@@ -261,16 +289,16 @@ self.SIMPAN = {
       "besar": 6784233
     },
     "dataran-tinggi": {
-      "sidik": "14baa26ee06c",
-      "besar": 13008072
+      "sidik": "894f419c3757",
+      "besar": 13531588
     },
     "gunung": {
       "sidik": "ae7609125bf1",
       "besar": 20325054
     },
     "lembah": {
-      "sidik": "b265fdac4598",
-      "besar": 22048677
+      "sidik": "4eaf0a1ab846",
+      "besar": 22449916
     },
     "pekerjaan-1": {
       "sidik": "e3c740240902",

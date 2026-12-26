@@ -102,25 +102,27 @@ Web.VIDEO = {
   },
   lembah: {
     judul: 'Lembah',
-    lama: 157.1,
+    lama: 164.0,
+    menyambung: 6.875, // di pelajaran penuh, kartu judul dilewati karena sudah diumumkan di akhir video sebelumnya
     lanjut: { ke: '#nonton-dataran-tinggi', kata: 'Lanjut ke dataran tinggi' },
     bab: [
       ['Amati bentuknya', 0],
-      ['Lembah dengan tangan', 21.4],
-      ['Cara terbentuknya', 54],
-      ['Coba dengan pasir', 84.5],
-      ['Ngarai Sianok', 109.1],
+      ['Lembah dengan tangan', 28.3],
+      ['Cara terbentuknya', 60.9],
+      ['Coba dengan pasir', 91.4],
+      ['Ngarai Sianok', 116.0],
     ],
   },
   'dataran-tinggi': {
     judul: 'Dataran tinggi',
-    lama: 121.2,
+    lama: 127.3,
+    menyambung: 6.083, // di pelajaran penuh, kartu judul dilewati karena sudah diumumkan di akhir video sebelumnya
     lanjut: { ke: '#nonton-bukit', kata: 'Lanjut ke bukit' },
     bab: [
       ['Apa itu dataran?', 0],
-      ['Mengukur tingginya', 16.9],
-      ['Dataran Tinggi Dieng', 47.8],
-      ['Cara terbentuknya', 74.4],
+      ['Mengukur tingginya', 23.0],
+      ['Dataran Tinggi Dieng', 53.9],
+      ['Cara terbentuknya', 80.5],
     ],
   },
   bukit: {

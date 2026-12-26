@@ -102,7 +102,12 @@
   // Video berikutnya sudah disiapkan di pemutar cadangan, jadi pergantiannya tidak berkedip
   const siapkanCadangan = () => {
     const nama = penuh && berikut();
-    if (nama && cadangan.getAttribute('src') !== alamat(nama)) cadangan.src = alamat(nama);
+    if (!nama) return;
+    const { menyambung } = Web.VIDEO[nama];
+    const sumber = `${alamat(nama)}${menyambung ? `#t=${menyambung}` : ''}`;
+    if (cadangan.getAttribute('src') === sumber) return;
+    cadangan.removeAttribute('poster');
+    cadangan.src = sumber;
   };
 
   const sambung = () => {
@@ -111,7 +116,8 @@
     siapkanCadangan();
     [video, cadangan] = [cadangan, video];
     id = nama;
-    video.currentTime = 0;
+    const awal = Web.VIDEO[id].menyambung || 0;
+    if (Math.abs(video.currentTime - awal) > 0.05) video.currentTime = awal;
     video.addEventListener(
       'playing',
       () => {
@@ -122,7 +128,7 @@
       { once: true },
     );
     history.replaceState(null, '', `#pelajaran-${id}`);
-    Web.tulisTempat({ id, detik: 0 });
+    Web.tulisTempat({ id, detik: awal });
     isiPanel();
     putar();
   };
@@ -281,6 +287,7 @@
     video.classList.add('depan');
     cadangan.classList.remove('depan');
     isiPanel();
+    video.poster = `gambar/sampul/${id}.webp`;
     video.src = `${alamat(id)}${detik ? `#t=${detik}` : ''}`;
     putar();
     tombol();
