@@ -18,10 +18,10 @@ Web.TOPIK = [
   { id: 'laut', nama: 'Laut', x: 1096, y: 810, area: [1080, 760] },
 ];
 
-// Tombol video di peta yang bukan bentang alam. setelah = dibuka sesudah topik nomor berapa saat nama-nama bermunculan
+// Tombol video di peta yang bukan bentang alam. setelah = dibuka sesudah topik nomor berapa saat nama-nama bermunculan; tetap = namanya tidak menutup
 Web.KHUSUS = [
-  { nama: 'Pembuka', x: 962, y: 427, ke: 'nonton-pembuka', setelah: 0 },
-  { nama: 'Pekerjaan', x: 1330, y: 537, ke: 'nonton-pekerjaan-1', setelah: 4 },
+  { nama: 'Start', x: 962, y: 427, ke: 'nonton-pembuka', setelah: 0, gambar: 'putar', tetap: true },
+  { nama: 'Pekerjaan', x: 1330, y: 537, ke: 'nonton-pekerjaan-1', setelah: 4, gambar: 'tas' },
 ];
 
 // Kalimatnya sama dengan naskah video yang sudah dicek. label = [tulisan, x tulisan, y tulisan, x titik, y titik]

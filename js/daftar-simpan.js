@@ -27,7 +27,7 @@ self.SIMPAN = {
       "inti": true
     },
     "css/halaman.css": {
-      "sidik": "3e10c8698f0b",
+      "sidik": "7fa3a1f2b94a",
       "inti": true
     },
     "css/nonton.css": {
@@ -207,7 +207,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/data-topik.js": {
-      "sidik": "c64d27d6b929",
+      "sidik": "d98fbfe148ff",
       "inti": true
     },
     "js/guru.js": {
@@ -231,7 +231,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/peta.js": {
-      "sidik": "3df1fd19b876",
+      "sidik": "ec9e0aefd64b",
       "inti": true
     },
     "js/petak.js": {
@@ -251,7 +251,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/daftar-simpan.js": {
-      "sidik": "6c4db600476f",
+      "sidik": "cf9314acc6df",
       "inti": true
     }
   },

@@ -4,7 +4,10 @@
   const BINTANG =
     '<svg width="28" height="28" viewBox="0 0 24 24" fill="#ffd866"><path d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/></svg>';
 
-  const PUTAR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#b0300c"><path d="M6 3v18l15-9z"/></svg>';
+  const IKON = {
+    putar: '<path d="M6 3v18l15-9z"/>',
+    tas: '<path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2h4a2 2 0 0 1 2 2v3.5H14V11h-4v1.5H2V9a2 2 0 0 1 2-2zm2 0h4V5h-4zM2 14.5h8V16h4v-1.5h8V19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>',
+  };
 
   // Awalnya hanya angka; nama terbuka satu per satu menurut urutan belajar, tinggal sebentar, lalu menutup lagi (gerakannya di halaman.css)
   const atur = () => {
@@ -53,7 +56,7 @@
     el('peta-topik').insertAdjacentHTML(
       'beforeend',
       Web.KHUSUS.map(
-        (k) => `<a class="topik khusus" href="#${k.ke}" data-setelah="${k.setelah}" style="left:${k.x}px;top:${k.y}px"><span class="no">${PUTAR}</span><span class="nama"><span>${k.nama}</span></span></a>`,
+        (k) => `<a class="topik khusus${k.tetap ? ' tetap' : ''}" href="#${k.ke}" data-setelah="${k.setelah}" style="left:${k.x}px;top:${k.y}px"><span class="no"><svg width="24" height="24" viewBox="0 0 24 24" fill="#b0300c">${IKON[k.gambar]}</svg></span><span class="nama"><span>${k.nama}</span></span></a>`,
       ).join(''),
     );
     document.fonts.ready.then(atur);

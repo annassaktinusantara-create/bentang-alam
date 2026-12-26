@@ -86,6 +86,7 @@
 .buka #peta-topik .nama {
   animation: buka-nama 16s cubic-bezier(0.3, 0, 0.2, 1) infinite backwards;
 }
+#peta-topik .tetap .nama,
 #peta-topik .topik:hover .nama,
 #peta-topik .topik:focus-visible .nama,
 #peta-topik .topik.disorot .nama {
