@@ -4,6 +4,8 @@
   const { berkas, video, POTONGAN } = self.SIMPAN || { berkas: {}, video: {} };
   const punya = {};
   const pendengar = [];
+  const diambil = new Set(); // potongan yang sedang diunduh
+  const PEKERJA = 3; // potongan sekaligus; saat video ditonton cukup satu supaya videonya tidak tersendat
   const jumlah = (id) => Math.ceil(video[id].besar / POTONGAN);
   const total = Object.keys(video).reduce((n, id) => n + jumlah(id), 0);
 
@@ -18,17 +20,19 @@
     pendengar.forEach((f) => f(Web.simpanan));
   };
 
+  const perlu = (id, i) => !punya[id].has(i) && !diambil.has(`${id}/${i}`);
+
   // Potongan berikutnya: video yang sedang ditonton dari posisi sekarang, lalu urutan pelajaran
   const berikutnya = () => {
     const tonton = Web.sedangDitonton?.();
     const urutan = Web.PELAJARAN.filter((id) => video[id]);
     if (tonton && video[tonton.id]) {
       const n = jumlah(tonton.id);
-      for (let i = Math.floor(tonton.bagian * n); i < n; i++) if (!punya[tonton.id].has(i)) return [tonton.id, i];
+      for (let i = Math.floor(tonton.bagian * n); i < n; i++) if (perlu(tonton.id, i)) return [tonton.id, i];
       const k = urutan.indexOf(tonton.id);
       urutan.push(...urutan.splice(0, k));
     }
-    for (const id of urutan) for (let i = 0; i < jumlah(id); i++) if (!punya[id].has(i)) return [id, i];
+    for (const id of urutan) for (let i = 0; i < jumlah(id); i++) if (perlu(id, i)) return [id, i];
     return null;
   };
 
@@ -89,6 +93,21 @@
     }
   };
 
+  const pekerja = async (no) => {
+    for (let p = berikutnya(); p; p = berikutnya()) {
+      const [id, i] = p;
+      const kunci = `${id}/${i}`;
+      diambil.add(kunci);
+      const tersimpan = await sampaiDapat(`simpanan/ambil/${kunci}`);
+      diambil.delete(kunci);
+      if (!tersimpan) return 'penuh';
+      punya[id].add(i);
+      kabari('menyimpan');
+      while (no > 0 && Web.sedangDitonton()) await tunggu(2000);
+    }
+    return 'habis';
+  };
+
   const jalankan = async () => {
     kabari('menyimpan');
     await pasangPenjaga();
@@ -99,14 +118,10 @@
     await bacaSimpanan();
     kabari('menyimpan');
     for (const nama of Object.keys(berkas)) await sampaiDapat(nama);
-    for (let p = berikutnya(); p; p = berikutnya()) {
-      const [id, i] = p;
-      if (!(await sampaiDapat(`simpanan/ambil/${id}/${i}`))) {
-        kabari('penuh');
-        return;
-      }
-      punya[id].add(i);
-      kabari('menyimpan');
+    const hasil = await Promise.all(Array.from({ length: PEKERJA }, (_, no) => pekerja(no)));
+    if (hasil.includes('penuh')) {
+      kabari('penuh');
+      return;
     }
     kabari('siap');
   };
