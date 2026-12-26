@@ -247,11 +247,11 @@ self.SIMPAN = {
       "inti": true
     },
     "js/unduh.js": {
-      "sidik": "45969f2c5357",
+      "sidik": "dedfe97f22fe",
       "inti": true
     },
     "js/daftar-simpan.js": {
-      "sidik": "232b0324bc1e",
+      "sidik": "cfc9fdd334c0",
       "inti": true
     }
   },

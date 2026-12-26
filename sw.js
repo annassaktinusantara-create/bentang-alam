@@ -12,12 +12,21 @@ const alamatRumah = (nama) => `${nama}?v=${berkas[nama].sidik}`;
 const alamatPotongan = (id, i) => `simpanan/${id}-${video[id].sidik}/${i}`;
 const tunggu = (ms) => new Promise((r) => setTimeout(r, ms));
 
-const ambilRumah = async (nama) => {
+// Sesaat setelah web diperbarui, server bisa masih mengirim berkas lama; yang seperti itu tidak disimpan
+const cocok = async (nama, r) => {
+  const sidik = await crypto.subtle.digest('SHA-256', await r.arrayBuffer());
+  const heksa = [...new Uint8Array(sidik)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return heksa.startsWith(berkas[nama].sidik);
+};
+
+const ambilRumah = async (nama, wajibTersimpan = false) => {
   const peti = await caches.open(RUMAH);
   const ada = await peti.match(alamatRumah(nama));
   if (ada) return ada;
   const r = await fetch(alamatRumah(nama), { cache: 'no-cache' });
-  if (r.ok) await peti.put(alamatRumah(nama), r.clone()).catch(() => {});
+  const baru = r.ok && (nama === 'js/daftar-simpan.js' || (await cocok(nama, r.clone())));
+  if (baru) await peti.put(alamatRumah(nama), r.clone()).catch(() => {});
+  else if (wajibTersimpan) return new Response(null, { status: 503 });
   return r;
 };
 
@@ -28,7 +37,8 @@ const unduhPotongan = async (id, i) => {
   const a = i * POTONGAN;
   const b = Math.min(video[id].besar, a + POTONGAN) - 1;
   const r = await fetch(`video/${id}.mp4?v=${video[id].sidik}`, { headers: { Range: `bytes=${a}-${b}` }, cache: 'no-store' });
-  if (!r.ok) throw new Error(`video ${id}: ${r.status}`);
+  const total = r.headers.get('content-range')?.split('/')[1];
+  if (!r.ok || (total && Number(total) !== video[id].besar)) throw new Error(`video ${id}: ${r.status}`);
   let isi = await r.arrayBuffer();
   if (r.status === 200) isi = isi.slice(a, b + 1);
   if (isi.byteLength !== b - a + 1) throw new Error(`video ${id}: potongan ${i} tidak utuh`);
@@ -81,7 +91,7 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     Promise.all(
       inti.map(async (n) => {
-        if (!(await ambilRumah(n)).ok) throw new Error(`gagal menyimpan ${n}`);
+        if (!(await ambilRumah(n, true)).ok) throw new Error(`gagal menyimpan ${n}`);
       }),
     ),
   );
@@ -120,5 +130,5 @@ self.addEventListener('fetch', (e) => {
   }
   const awal = /^bytes=(\d+)-/.exec(e.request.headers.get('range') || '');
   if (film && video[film[1]] && awal) e.respondWith(jawabVideo(film[1], Number(awal[1])));
-  else if (berkas[nama]) e.respondWith(ambilRumah(nama));
+  else if (berkas[nama]) e.respondWith(ambilRumah(nama, e.request.headers.has('x-simpan')));
 });

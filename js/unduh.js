@@ -9,7 +9,7 @@
   const jumlah = (id) => Math.ceil(video[id].besar / POTONGAN);
   const total = Object.keys(video).reduce((n, id) => n + jumlah(id), 0);
 
-  // keadaan: folder (dibuka dari flashdisk/laptop), menyimpan, putus, penuh, siap
+  // keadaan: folder (dibuka dari flashdisk/laptop), daring (tidak bisa menyimpan), menyimpan, putus, penuh, siap
   Web.simpanan = { keadaan: bisa ? 'menyimpan' : 'folder', persen: 0 };
   Web.saatSimpanan = (f) => pendengar.push(f);
   Web.persenVideo = (id) => (punya[id] ? Math.floor((punya[id].size / jumlah(id)) * 100) : 0);
@@ -52,7 +52,7 @@
   // Mengulang satu permintaan sampai berhasil; berhenti hanya kalau ruang papan penuh
   const sampaiDapat = async (alamat) => {
     for (let jeda = 2000; ; jeda = Math.min(jeda * 1.5, 15000)) {
-      const r = await fetch(alamat).catch(() => null);
+      const r = await fetch(alamat, { headers: { 'x-simpan': '1' } }).catch(() => null);
       if (r && (r.ok || r.status === 507)) return r.status !== 507;
       kabari('putus');
       await tunggu(jeda);
@@ -72,6 +72,8 @@
   const pasangPenjaga = async () => {
     for (;;) {
       const r = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => null);
+      // Internet ada tetapi browsernya melarang simpanan: web tetap dipakai secara daring
+      if (!r && (await fetch('sw.js', { cache: 'no-store' }).then((j) => j.ok, () => false))) throw new Error('simpanan dilarang');
       if (r?.active) {
         r.update().catch(() => {}); // cari versi baru; tanpa internet, versi tersimpan tetap dipakai
         return;
@@ -132,7 +134,7 @@
       navigator.serviceWorker.addEventListener('controllerchange', () => Web.versiBaru());
     }
     jalankan().catch(() => {
-      Web.simpanan = { keadaan: 'folder', persen: 0 };
+      Web.simpanan = { keadaan: 'daring', persen: 0 };
       pendengar.forEach((f) => f(Web.simpanan));
     });
   };
