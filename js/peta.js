@@ -4,11 +4,25 @@
   const BINTANG =
     '<svg width="28" height="28" viewBox="0 0 24 24" fill="#ffd866"><path d="M12 1.6l3.2 6.6 7.2 1-5.2 5.1 1.2 7.2L12 18.1l-6.4 3.4 1.2-7.2L1.6 9.2l7.2-1z"/></svg>';
 
+  const PUTAR = '<svg width="22" height="22" viewBox="0 0 24 24" fill="#b0300c"><path d="M6 3v18l15-9z"/></svg>';
+
+  // Awalnya hanya angka; nama terbuka satu per satu menurut urutan belajar, tinggal sebentar, lalu menutup lagi (gerakannya di halaman.css)
+  const atur = () => {
+    const urut = [...el('peta-topik').querySelectorAll('.topik')].sort(
+      (a, b) => (a.dataset.topik ?? a.dataset.setelah - 0.5) - (b.dataset.topik ?? b.dataset.setelah - 0.5),
+    );
+    urut.forEach((b, i) => {
+      const nama = b.querySelector('.nama');
+      b.style.setProperty('--lebar', `${nama.firstElementChild.offsetWidth}px`);
+      nama.style.animationDelay = `${i * 0.24 - 3}s`;
+    });
+  };
+
   Web.labelTopik = (t, i, tambahan = '') => {
     const tamat = Web.punyaBintang(t.id);
     const kelas = ['topik', t.video ? '' : 'nanti', tamat ? 'tamat' : '', tambahan].join(' ');
     const ket = tamat ? ', sudah ditonton' : t.video ? '' : ', video segera hadir';
-    return `class="${kelas}" aria-label="${t.nama}${ket}"><span class="no">${tamat ? BINTANG : i + 1}</span>${t.nama}`;
+    return `class="${kelas}" aria-label="${t.nama}${ket}"><span class="no">${tamat ? BINTANG : i + 1}</span><span class="nama"><span>${t.nama}</span></span>`;
   };
 
   const mendekat = (t) => {
@@ -36,6 +50,13 @@
       (t, i) => `<button class="daerah" data-topik="${i}" tabindex="-1" aria-hidden="true" style="left:${t.area[0]}px;top:${t.area[1]}px"></button>
       <button data-topik="${i}" style="left:${t.x}px;top:${t.y}px" ${Web.labelTopik(t, i, t === lanjut ? 'lanjut' : '')}</button>`,
     ).join('');
+    el('peta-topik').insertAdjacentHTML(
+      'beforeend',
+      Web.KHUSUS.map(
+        (k) => `<a class="topik khusus" href="#${k.ke}" data-setelah="${k.setelah}" style="left:${k.x}px;top:${k.y}px"><span class="no">${PUTAR}</span><span class="nama"><span>${k.nama}</span></span></a>`,
+      ).join(''),
+    );
+    document.fonts.ready.then(atur);
   };
 
   const sorot = (e) => {

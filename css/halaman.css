@@ -62,6 +62,59 @@
   font-size: 23px;
   background: #cfc4ab;
 }
+#peta-topik .topik {
+  gap: 0;
+  padding: 5px;
+  font-size: 26px;
+}
+#peta-topik .topik .no {
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+}
+#peta-topik .topik.lanjut {
+  outline-width: 5px;
+}
+#peta-topik .nama {
+  max-width: var(--lebar, 260px);
+  overflow: hidden;
+}
+#peta-topik .nama > span {
+  display: inline-block;
+  padding: 0 12px 0 9px;
+}
+.buka #peta-topik .nama {
+  animation: buka-nama 16s cubic-bezier(0.3, 0, 0.2, 1) infinite backwards;
+}
+#peta-topik .topik:hover .nama,
+#peta-topik .topik:focus-visible .nama,
+#peta-topik .topik.disorot .nama {
+  animation: none;
+}
+.topik.khusus {
+  color: #fff;
+  background: var(--merah);
+  box-shadow:
+    0 4px 0 #7d2208,
+    0 8px 12px #0000004d;
+}
+.topik.khusus .no {
+  background: var(--kertas);
+}
+@keyframes buka-nama {
+  0%,
+  38% {
+    max-width: 0;
+  }
+  42%,
+  90% {
+    max-width: var(--lebar, 260px);
+  }
+  94%,
+  100% {
+    max-width: 0;
+  }
+}
 .daerah {
   position: absolute;
   transform: translate(-50%, -50%);

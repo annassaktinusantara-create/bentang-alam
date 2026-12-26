@@ -3,19 +3,25 @@ window.Web = {};
 
 // nama = letak tulisan di peta; area = tengah petak yang bisa diklik; soal = nomor soal yang cocok
 Web.TOPIK = [
-  { id: 'gunung', nama: 'Gunung', x: 868, y: 60, area: [868, 225], video: 'gunung', soal: 1 },
-  { id: 'lembah', nama: 'Lembah', x: 742, y: 418, area: [760, 345], video: 'lembah', soal: 2 },
-  { id: 'dataran-tinggi', nama: 'Dataran tinggi', x: 1100, y: 158, area: [1060, 255], video: 'dataran-tinggi', soal: 9 },
-  { id: 'bukit', nama: 'Bukit', x: 1168, y: 412, area: [1160, 335], video: 'bukit', soal: 1 },
-  { id: 'dataran-rendah', nama: 'Dataran rendah', x: 1112, y: 530, area: [1070, 470], soal: 3 },
-  { id: 'pantai', nama: 'Pantai', x: 1010, y: 684, area: [985, 600], soal: 10 },
-  { id: 'tanjung', nama: 'Tanjung', x: 1446, y: 690, area: [1420, 590], soal: 4 },
-  { id: 'sungai', nama: 'Sungai', x: 836, y: 544, area: [835, 480], soal: 5 },
-  { id: 'danau', nama: 'Danau', x: 596, y: 540, area: [645, 470], soal: 5 },
-  { id: 'rawa', nama: 'Rawa', x: 690, y: 684, area: [735, 610] },
-  { id: 'teluk', nama: 'Teluk', x: 1204, y: 690, area: [1190, 615], soal: 7 },
-  { id: 'selat', nama: 'Selat', x: 574, y: 806, area: [590, 745], soal: 8 },
-  { id: 'laut', nama: 'Laut', x: 1090, y: 838, area: [1080, 760] },
+  { id: 'gunung', nama: 'Gunung', x: 868, y: 58, area: [868, 225], video: 'gunung', soal: 1 },
+  { id: 'lembah', nama: 'Lembah', x: 772, y: 427, area: [760, 345], video: 'lembah', soal: 2 },
+  { id: 'dataran-tinggi', nama: 'Dataran tinggi', x: 1100, y: 160, area: [1060, 255], video: 'dataran-tinggi', soal: 9 },
+  { id: 'bukit', nama: 'Bukit', x: 1196, y: 424, area: [1160, 335], video: 'bukit', soal: 1 },
+  { id: 'dataran-rendah', nama: 'Dataran rendah', x: 1078, y: 549, area: [1070, 470], soal: 3 },
+  { id: 'pantai', nama: 'Pantai', x: 983, y: 688, area: [985, 600], soal: 10 },
+  { id: 'tanjung', nama: 'Tanjung', x: 1388, y: 670, area: [1420, 590], soal: 4 },
+  { id: 'sungai', nama: 'Sungai', x: 802, y: 549, area: [835, 480], soal: 5 },
+  { id: 'danau', nama: 'Danau', x: 622, y: 551, area: [645, 470], soal: 5 },
+  { id: 'rawa', nama: 'Rawa', x: 727, y: 674, area: [735, 610] },
+  { id: 'teluk', nama: 'Teluk', x: 1190, y: 669, area: [1190, 615], soal: 7 },
+  { id: 'selat', nama: 'Selat', x: 592, y: 789, area: [590, 745], soal: 8 },
+  { id: 'laut', nama: 'Laut', x: 1096, y: 810, area: [1080, 760] },
+];
+
+// Tombol video di peta yang bukan bentang alam. setelah = dibuka sesudah topik nomor berapa saat nama-nama bermunculan
+Web.KHUSUS = [
+  { nama: 'Pembuka', x: 962, y: 427, ke: 'nonton-pembuka', setelah: 0 },
+  { nama: 'Pekerjaan', x: 1330, y: 537, ke: 'nonton-pekerjaan-1', setelah: 4 },
 ];
 
 // Kalimatnya sama dengan naskah video yang sudah dicek. label = [tulisan, x tulisan, y tulisan, x titik, y titik]
