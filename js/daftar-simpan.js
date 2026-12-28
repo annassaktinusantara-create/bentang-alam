@@ -219,7 +219,7 @@ self.SIMPAN = {
       "inti": true
     },
     "index.html": {
-      "sidik": "6ac167b34f58",
+      "sidik": "a63b69c07970",
       "inti": true
     },
     "js/bunyi.js": {
@@ -279,7 +279,7 @@ self.SIMPAN = {
       "inti": true
     },
     "js/daftar-simpan.js": {
-      "sidik": "b6b94108c576",
+      "sidik": "a4bef6c9cb48",
       "inti": true
     }
   },
